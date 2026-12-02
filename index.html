@@ -27,7 +27,33 @@
     display: flex; justify-content: center; padding: 64px 16px;
   }
   main { width: 100%; max-width: 560px; }
-  .avatar { font-size: 56px; line-height: 1; }
+  /* 거북이: 제자리에서 아주 천천히 걷기 */
+  .avatar {
+    position: relative; display: inline-block;
+    font-size: 56px; line-height: 1; padding-bottom: 8px;
+  }
+  .avatar .turtle {
+    display: inline-block; transform-origin: 50% 90%;
+    animation: walk 3.2s ease-in-out infinite;
+  }
+  .avatar::after { /* 발밑 그림자 */
+    content: ""; position: absolute; left: 50%; bottom: 0;
+    width: 44px; height: 6px; margin-left: -22px; border-radius: 50%;
+    background: var(--text); opacity: 0.12;
+    animation: shadow 3.2s ease-in-out infinite;
+  }
+  @keyframes walk {
+    0%, 50%, 100% { transform: translateY(0) rotate(0deg); }
+    25%           { transform: translateY(-3px) rotate(-4deg); }
+    75%           { transform: translateY(-3px) rotate(4deg); }
+  }
+  @keyframes shadow {
+    0%, 50%, 100% { transform: scaleX(1);    opacity: 0.12; }
+    25%, 75%      { transform: scaleX(0.85); opacity: 0.08; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .avatar .turtle, .avatar::after { animation: none; }
+  }
   h1 { font-size: 32px; margin-top: 16px; letter-spacing: -0.02em; }
   .tagline { color: var(--muted); margin-top: 6px; }
   section {
@@ -44,7 +70,7 @@
 </head>
 <body>
 <main>
-  <div class="avatar">🐢</div>
+  <div class="avatar" aria-hidden="true"><span class="turtle">🐢</span></div>
   <h1>남성헌</h1>
   <p class="tagline">느려도 꾸준히, 매일 조금씩 성장하는 중</p>
 
